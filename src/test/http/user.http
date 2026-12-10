@@ -1,0 +1,19 @@
+POST http://localhost:8080/api/open/login
+Content-Type: application/json
+
+{
+  "account": "1001",
+  "password": "1001"
+}
+> {% client.global.set("token", response.headers.valueOf("token")) %}
+###
+GET http://localhost:8080/api/user/addresses
+token: {{ token }}
+###
+PATCH http://localhost:8080/api/user/password
+token: {{ token }}
+Content-Type: application/json
+
+{
+  "password": "12345"
+}

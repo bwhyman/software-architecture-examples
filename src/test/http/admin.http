@@ -1,0 +1,11 @@
+POST http://localhost:8080/api/open/login
+Content-Type: application/json
+
+{
+  "account": "admin",
+  "password": "12345"
+}
+> {% client.global.set("token", response.headers.valueOf("token")) %}
+###
+PUT http://localhost:8080/api/admin/users/60042316193856/resetpassword
+token: {{ token }}
