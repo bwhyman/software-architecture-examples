@@ -31,6 +31,7 @@ public class UserService {
 
     @Transactional
     public User addUser(User user) {
+        user.setPassword(encoder.encode(user.getAccount()));
         userMapper.insertSelective(user);
         return user;
     }

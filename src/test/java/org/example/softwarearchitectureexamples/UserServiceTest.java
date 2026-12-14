@@ -16,7 +16,8 @@ private UserService userService;
     void addUser() {
         var user = User.builder()
                 .account("1002")
-                .password("1002")
+                // 密码默认为账号，且编码
+                //.password("1002")
                 .role(User.USER)
                 .name("SUN")
                 .build();
